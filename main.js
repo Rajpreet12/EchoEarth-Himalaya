@@ -167,6 +167,12 @@ function update(){
  const count=destroyedAt(t)
  $('desc').textContent=tr(count+' riverside '+(count===1?'home has':'homes have')+' collapsed. '+(projects[1]?'The backup bridge remains open.':'The main bridge is gone.'),'किनारका '+count+' घर भत्किए। '+(projects[1]?'वैकल्पिक पुल खुला छ।':'मुख्य पुल बग्यो।'))
  }
+ $('memorial').hidden=!(town && s===4)
+ const remembrance=tr('In memory of the six residents who died in the flood.','बाढीमा ज्यान गुमाएका छ जना बासिन्दाको सम्झनामा।')
+ if($('remembrance').textContent!==remembrance){
+ $('remembrance').textContent=remembrance
+ $('fiction').textContent=tr('This loss is fictional. The model does not predict deaths.','यो घटना काल्पनिक हो। यस मोडेलले मृत्युको सङ्ख्या अनुमान गर्दैन।')
+ }
  $('chapter').textContent=tr('STAGE ','चरण ')+(s+1)+' / 5'
  $('stats').innerHTML='<div><b>'+loss(t,projects)+'</b> / 100<br>'+tr('Homes cut off','पहुँच गुमेका घर')+'</div><div><b>'+(projects[0]?100:40)+'%</b><br>'+tr('Warning coverage','सूचना पहुँच')+'</div>'
  if(town&&t>=72.16&&projects[1])$('title').textContent=tr('A second crossing','वैकल्पिक पुल')

@@ -144,6 +144,8 @@ export function makeTown(){
  }
  people.push({x,z,sign,parts,size:i%4===0?.74:1})
  }
+ // Six adult residents from the fictional story are absent in the aftermath.
+ const remembered=new Set([13,15,17,18,21,22])
  const crowd=new Map()
  for(const g of [cube,ball]){
  const obj=new T.InstancedMesh(g,new T.MeshStandardMaterial({flatShading:true}),500)
@@ -185,7 +187,8 @@ export function makeTown(){
  const move=Math.min(1,Math.max(0,(t-(projects[0]?44:59))/10))
  for(const obj of crowd.values())obj.count=0
  people.forEach(({x,z,sign,parts,size},i)=>{
- const stride=Math.sin(t*1.2+i)
+ if(t>=89 && remembered.has(i))return
+ const stride=t>=89?0:Math.sin(t*1.2+i)
  const walk=z+Math.sin(t*.17+i)*.85*(1-move)
  const pos=x+(sign*10.3-x)*move*.78
  for(const {dx,y,dz,w,h,d,col,g,limb} of parts){

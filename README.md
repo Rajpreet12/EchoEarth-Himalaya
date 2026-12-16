@@ -51,3 +51,5 @@ Open [the executed notebook](EchoEarth-Himalaya.ipynb) in JupyterLab or upload i
 ### Riverside damage in Town view
 
 Play from the Lake stage or scrub between 73 and 85 on the timeline. Four low riverside houses collapse in sequence. Rewind restores them. These scripted buildings illustrate exposure and are separate from the 100-home access model. The backup crossing changes access but does not stop flooding.
+
+The final town scene commemorates six fictional residents. This fixed story detail is independent of project choices and does not represent observed or estimated fatalities.
