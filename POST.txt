@@ -1,0 +1,31 @@
+What happens to a town when the river goes quiet?
+
+On one bank, a child walks past a row of shops. On the other, a path leads to the market. A small bridge links the two.
+
+Far up the valley, a slope has given way. Rock and soil block the river. As a lake grows behind the dam, the town below can still look calm.
+
+I built EchoEarth Himalaya to let a class explore what happens in both places at the same moment. Pause the scene, head down to the town, and look at the bridge. Who would lose access if it went?
+
+Two floods in Nepal led me to ask that question. In 2014, a slide at Jure blocked the Sun Koshi River. In 2024, a glacial lake outburst flood struck Thame.
+
+In the first lesson, a lake forms after a slide. In the next, a lake is there from the start. Ice falls in, a wave rolls across it and water spills over the ridge. Both scenes are fictional exercises. They show two ways a flood can start.
+
+My big lesson came from a bug. I added a second bridge. The app said it was open, yet I could see water over the deck. I raised it and made it longer. From then on, I wanted a child to be able to look at the town and tell me why a score had changed.
+
+Try it with a friend. You each get four credits. Spend one on alerts, two on a backup crossing or two on shelters. You can pick any two. You cannot buy all three.
+
+Run the flood with no plan. Just 20 of 100 homes keep access. Add alerts and a backup crossing. Now 60 keep access and all get a warning. Swap the alerts for shelters. All 100 keep access, but just 40 get a warning.
+
+Which plan would you pick? What else would you need to know?
+
+I set those rules for a class debate. The figures come from five fictional groups of 20 homes each. The app cannot tell you when a flood will hit or where to go.
+
+I used AWS Terrain Tiles to build the hills in the first scene. I made a new basin for the ice and lake. Three.js and WebGL draw the townspeople, homes and water. You can use the app in English or Nepali.
+
+I installed the Amplify skill from the Agent Toolkit for AWS. Its guide helped me set up a small site for Amplify Gen 3. My tip is to test just the files you plan to host. I put the whole app in one HTML file so a class can use it offline too.
+
+Each run takes place in the browser. I pay no fee per replay. I have yet to deploy to AWS, so there is no live bill to report. I aim to stay on the free Basic plan.
+
+If I did it again, I would ask a local teacher to help write the first lesson. I want to test what a class can learn from a flood it can rewind.
+
+#social-good
