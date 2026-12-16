@@ -21,7 +21,7 @@ function syncAudio(){
   })
  }
 }
-import {makeTown} from './town.js'
+import {makeTown,destroyedAt} from './town.js'
 let town=document.documentElement.hasAttribute("data-town")||location.hash==="#town",drawTown
 import * as T from 'three'
 import {dem,r,bed} from './terrain.js'
@@ -162,6 +162,10 @@ function update(){
  if(town){
  $('title').textContent=tr(['Market morning','Upstream trouble','Waiting for news','The river rises','A town divided'],['बजारको बिहान','माथि जोखिम','खबरको पर्खाइ','नदी बढ्छ','दुई किनार'])[s]
  $('desc').textContent=tr(t<55?'The market depends on the central bridge. Watch the residents as the upstream hazard develops.':t<72.16?'The flood is moving downstream. Look for the change at the bridge.':projects[1]?'The main bridge is gone. A second crossing remains upstream.':'The main bridge is gone. Try a backup crossing, then rewind.',t<55?'बजारका बासिन्दा बीचको पुलमा निर्भर छन्।':t<72.16?'बाढी तलतिर बढ्दै छ।':projects[1]?'मूल पुल गुम्यो। माथि अर्को पुल छ।':'मूल पुल गुम्यो। वैकल्पिक पुल छानेर फेरि हेर्नुहोस्।')
+ }
+ if(town&&destroyedAt(t)){
+ const count=destroyedAt(t)
+ $('desc').textContent=tr(count+' riverside '+(count===1?'home has':'homes have')+' collapsed. '+(projects[1]?'The backup bridge remains open.':'The main bridge is gone.'),'किनारका '+count+' घर भत्किए। '+(projects[1]?'वैकल्पिक पुल खुला छ।':'मुख्य पुल बग्यो।'))
  }
  $('chapter').textContent=tr('STAGE ','चरण ')+(s+1)+' / 5'
  $('stats').innerHTML='<div><b>'+loss(t,projects)+'</b> / 100<br>'+tr('Homes cut off','पहुँच गुमेका घर')+'</div><div><b>'+(projects[0]?100:40)+'%</b><br>'+tr('Warning coverage','सूचना पहुँच')+'</div>'

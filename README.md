@@ -47,3 +47,7 @@ Select **Voice off** to start the English audio tour. **Voice on · EN** mutes i
 
 ## Jupyter and SageMaker Studio
 Open [the executed notebook](EchoEarth-Himalaya.ipynb) in JupyterLab or upload it to a SageMaker Studio JupyterLab space, select Python 3 and Run All. Edit the three switches in the first code cell. The notebook compares all seven affordable plans at a four-credit budget and reproduces the browser's downstream rules using five terrain samples. It does not train a model, access AWS services or require data uploads. SageMaker compute and storage can cost money. Stop the space after use. The notebook was tested in a local Python kernel only.
+
+### Riverside damage in Town view
+
+Play from the Lake stage or scrub between 73 and 85 on the timeline. Four low riverside houses collapse in sequence. Rewind restores them. These scripted buildings illustrate exposure and are separate from the 100-home access model. The backup crossing changes access but does not stop flooding.
