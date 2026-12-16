@@ -1,4 +1,9 @@
 import {build} from 'esbuild'
 import {readFileSync,writeFileSync} from 'node:fs'
-const result=await build({entryPoints:['main.js'],bundle:true,minify:true,write:false})
+const clips={}
+for(const scene of ['valley','town','ice']) for(let i=0;i<5;i++){
+ const name=scene+i
+ clips[name]='data:audio/mpeg;base64,'+readFileSync('audio/'+name+'.mp3').toString('base64')
+}
+const result=await build({entryPoints:['main.js'],define:{NARRATION:JSON.stringify(clips)},bundle:true,minify:true,write:false})
 writeFileSync('public/index.html',readFileSync('page','utf8').replace('/*BUNDLE*/',()=>result.outputFiles[0].text.replaceAll('</script','<\\/script')))

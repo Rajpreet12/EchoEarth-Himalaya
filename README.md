@@ -41,3 +41,9 @@ The narrated walkthrough uses synthetic English speech and a sequence of capture
 
 ## Downstream town
 Select Downstream town in either scenario. Switching between valley and town preserves the timeline. Press Play to animate 38 illustrative residents across two riverbanks. Their positions are decorative and do not represent tracked people, recommended routes or a population count. The main crossing closes as the flood reaches the town. Select Backup crossing to see a second raised bridge upstream. The town is a stylized inset with its own scale. The earlier narrated video covers the valley scenarios only.
+
+## Voice and captions
+Select **Voice off** to start the English audio tour. **Voice on · EN** mutes it. Pause, resume or jump to another stage. Each of the three views has five clips with captions. The interface supports English and Nepali. Audio and its captions are in English only. Synthetic narration was created locally with Piper en_US-lessac-medium. The voice model is not included. See [voice model information](https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/lessac/medium). The script is in audio/lines.json and the build embeds all MP3s in public/index.html. Run python test_voice.py with Playwright and Chromium installed to check playback.
+
+## Jupyter and SageMaker Studio
+Open [the executed notebook](EchoEarth-Himalaya.ipynb) in JupyterLab or upload it to a SageMaker Studio JupyterLab space, select Python 3 and Run All. Edit the three switches in the first code cell. The notebook compares all seven affordable plans at a four-credit budget and reproduces the browser's downstream rules using five terrain samples. It does not train a model, access AWS services or require data uploads. SageMaker compute and storage can cost money. Stop the space after use. The notebook was tested in a local Python kernel only.

@@ -1,3 +1,26 @@
+import lines from './audio/lines.json'
+const clips=NARRATION
+const speaker=new Audio()
+let voiced=false,currentClip='',blocked=false
+function syncAudio(){
+ const key=town?'town':glacial?'ice':'valley'
+ const id=key+stage(t)
+ $('voice').setAttribute('aria-pressed',voiced)
+ $('voice').textContent=tr(voiced?'Voice on · EN':'Voice off',voiced?'आवाज चालु · EN':'आवाज बन्द')
+ $('caption').hidden=!voiced
+ if(!voiced){speaker.pause();currentClip='';return}
+ if(id!==currentClip){
+  currentClip=id;blocked=false;speaker.src=clips[id]
+  $('caption').textContent=lines[key][stage(t)]
+ }
+ if(!playing){speaker.pause();return}
+ if(!blocked&&speaker.paused&&!speaker.ended){
+  speaker.play().catch(e=>{
+   if(currentClip!==id||e.name==='AbortError')return
+   blocked=true;$('caption').textContent='Audio unavailable • '+lines[key][stage(t)]
+  })
+ }
+}
 import {makeTown} from './town.js'
 let town=document.documentElement.hasAttribute("data-town")||location.hash==="#town",drawTown
 import * as T from 'three'
@@ -96,6 +119,7 @@ function loss(t,p){
 }
 const costs=[1,2,2],spent=()=>projects.reduce((s,v,i)=>s+costs[i]*v,0)
 function update(){
+ syncAudio()
  frame($('map').clientWidth,$('map').clientHeight)
  plain.visible=forest.visible=!glacial;alpine.visible=lower.visible=glacial
  const s=stage(t),lake=glacial?clamp((68-t)/13):rise(t),slide=glacial?1:clamp((t-15)/9)
@@ -179,10 +203,20 @@ function ui(){
  })
  update()
 }
-function seek(v,run=false){t=v;playing=run;previous=performance.now();update()}
+function seek(v,run=false){if(v!==t)currentClip="";t=v;playing=run;previous=performance.now();update()}
 function tick(now){
- if(playing){t=Math.min(100,t+Math.min(180,Math.max(0,now-previous))/225);previous=now;if(t===100)playing=false;update()}
+ if(playing){
+ const next=Math.min(100,t+Math.min(350,Math.max(0,now-previous))/(voiced?345:225))
+ previous=now
+ const waiting=voiced&&!blocked&&!speaker.ended&&(stage(next)!==stage(t)||next===100)
+ if(!waiting){t=next;if(t===100)playing=false;update()}
+}
  requestAnimationFrame(tick)
+}
+$('voice').onclick=()=>{
+ voiced=!voiced
+ if(voiced)seek(t===100?0:t,true)
+ else syncAudio()
 }
 $('play').onclick=()=>seek(t===100?0:t,!playing)
 $('replay').onclick=()=>seek(0,true)
