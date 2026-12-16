@@ -1,4 +1,4 @@
-# EchoEarth Himalaya
+# EchoEarth-Himalaya
 
 [Read the full build story](ARTICLE.md) · [Read the short post](POST.txt)
 
