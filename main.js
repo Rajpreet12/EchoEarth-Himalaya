@@ -21,7 +21,7 @@ function syncAudio(){
   })
  }
 }
-import {makeTown,destroyedAt} from './town.js'
+import {makeTown,destroyedAt,enteredAt} from './town.js'
 let town=document.documentElement.hasAttribute("data-town")||location.hash==="#town",drawTown
 import * as T from 'three'
 import {dem,r,bed} from './terrain.js'
@@ -166,6 +166,10 @@ function update(){
  if(town&&destroyedAt(t)){
  const count=destroyedAt(t)
  $('desc').textContent=tr(count+' riverside '+(count===1?'home has':'homes have')+' collapsed. '+(projects[1]?'The backup bridge remains open.':'The main bridge is gone.'),'किनारका '+count+' घर भत्किए। '+(projects[1]?'वैकल्पिक पुल खुला छ।':'मुख्य पुल बग्यो।'))
+ }
+ if(town&&enteredAt(t)){
+ const n=enteredAt(t)
+ $('desc').textContent+=' '+tr(s===4?'10 fell into the river. 4 reached the bank.':n+' swept into the river.',s===4?'१० जना नदीमा खसे। ४ जना किनारमा पुगे।':n+' जनालाई नदीले बगायो।')
  }
  $('memorial').hidden=!(town && s===4)
  const remembrance=tr('In memory of the six residents who died in the flood.','बाढीमा ज्यान गुमाएका छ जना बासिन्दाको सम्झनामा।')

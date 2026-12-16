@@ -53,3 +53,4 @@ Open [the executed notebook](EchoEarth-Himalaya.ipynb) in JupyterLab or upload i
 Play from the Lake stage or scrub between 73 and 85 on the timeline. Four low riverside houses collapse in sequence. Rewind restores them. These scripted buildings illustrate exposure and are separate from the 100-home access model. The backup crossing changes access but does not stop flooding.
 
 The final town scene commemorates six fictional residents. This fixed story detail is independent of project choices and does not represent observed or estimated fatalities.
+Ten residents fall into the river between 75 and 82 on the timeline. Four regain the bank by 89. Rewinding resets the scene.

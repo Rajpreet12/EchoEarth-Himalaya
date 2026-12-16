@@ -2,6 +2,9 @@ import * as T from 'three'
 // Fictional riverside plots, ordered downstream. Times use the shared replay clock.
 const plots=[[-6.1,-5.8,73.1],[6.35,-2.95,76.1],[-6.45,3.7,79.1],[6.7,6.2,82.1]]
 export const destroyedAt=t=>plots.filter(([, ,start])=>t>=start+2.6).length
+const swept=[10,13,14,15,17,18,21,22,25,26]
+const fallTime=index=>75.5+index*.45
+export const enteredAt=t=>swept.filter((_,index)=>t>=fallTime(index)+1.6).length
 export function makeTown(){
  const scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,.1,300)
  scene.background=new T.Color(0xbce1ef)
@@ -146,6 +149,12 @@ export function makeTown(){
  }
  // Six adult residents from the fictional story are absent in the aftermath.
  const remembered=new Set([13,15,17,18,21,22])
+ const wakes=swept.map(()=>{
+ const ring=new T.Mesh(new T.RingGeometry(.88,1,30),new T.MeshBasicMaterial({color:0xd6ffff,transparent:true}))
+ ring.rotation.x=-Math.PI/2
+ scene.add(ring)
+ return ring
+ })
  const crowd=new Map()
  for(const g of [cube,ball]){
  const obj=new T.InstancedMesh(g,new T.MeshStandardMaterial({flatShading:true}),500)
@@ -187,14 +196,39 @@ export function makeTown(){
  const move=Math.min(1,Math.max(0,(t-(projects[0]?44:59))/10))
  for(const obj of crowd.values())obj.count=0
  people.forEach(({x,z,sign,parts,size},i)=>{
+ const index=swept.indexOf(i)
+ const ring=wakes[index]
+ if(ring)ring.visible=false
  if(t>=89 && remembered.has(i))return
  const stride=t>=89?0:Math.sin(t*1.2+i)
- const walk=z+Math.sin(t*.17+i)*.85*(1-move)
- const pos=x+(sign*10.3-x)*move*.78
+ let walk=z+Math.sin(t*.17+i)*.85*(1-move)
+ let pos=x+(sign*10.3-x)*move*.78
+ let pose
+ if(ring){
+ // Keep the ten near the edge of the street until the surge reaches them.
+ const smooth=T.MathUtils.smoothstep,age=t-fallTime(index)
+ const fall=smooth(age,0,1.6),drift=smooth(age,1,5)
+ const safe=remembered.has(i)?0:smooth(t,84,89)
+ const afloat=fall*(1-safe)
+ pos=T.MathUtils.lerp(pos,sign*8.58,smooth(t,54,69))
+ pos-=sign*(2.2*fall+(2.6+index%3)*drift)
+ pos=T.MathUtils.lerp(pos,sign*9.35,safe)
+ walk+=(.6*fall+Math.max(0,Math.min(t,89)-fallTime(index)-1)*.61)*(1-.2*safe)
+ const lean=sign*(1.18*afloat+.15*Math.sin(age*3)*afloat)
+ const height=.86+afloat*(river.position.y-.69+.08*Math.sin(t*3+i))
+ pose=new T.Matrix4().makeRotationZ(lean).setPosition(pos,height,walk)
+ ring.visible=afloat>.12
+ ring.scale.setScalar(.44+.36*Math.sin(Math.PI*fall)+.08*Math.sin(t*4))
+ ring.position.set(pos-sign*.22,river.position.y+.025,walk)
+ ring.material.opacity=.75*afloat
+ }
  for(const {dx,y,dz,w,h,d,col,g,limb} of parts){
  const obj=crowd.get(g),id=obj.count++
  const m=new T.Matrix4().makeRotationX(stride*limb*.42).scale(new T.Vector3(w*size,h*size,d*size))
- m.setPosition(pos+dx*size,.06+y*size,walk+dz+stride*limb*.14)
+ if(pose){
+ m.setPosition(dx*size,y*size-.8,dz+stride*limb*.14)
+ m.premultiply(pose)
+ }else m.setPosition(pos+dx*size,.06+y*size,walk+dz+stride*limb*.14)
  obj.setMatrixAt(id,m);obj.setColorAt(id,new T.Color(col))
  }
  })
