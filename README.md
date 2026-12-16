@@ -16,7 +16,7 @@ terrain.js contains a 169 × 193 crop from the big-endian signed 16-bit 3601 × 
 Five representative points each stand for 20 imaginary households. A point loses access when scripted water elevation reaches the point or the shared west crossing closes. A backup removes only the crossing constraint. East bank shelters maintain local access for east groups. Alerts change notification coverage only. Project costs and benefits are assumptions. The model omits flow physics, actual infrastructure, evacuation behavior and downstream recession. No local impacts or lives saved have been measured. Hydrologist and community validation are needed.
 
 ## Build and verify
-Run npm ci and npm run build with Node 22. The page template, main.js and terrain.js compile to public/index.html. Three.js license accompanies the source. Run python test.py with Playwright and Chromium at /usr/bin/chromium.
+Run npm ci and npm run build with Node 22. The page template, main.js and terrain.js compile to public/index.html and dist/index.html. For Amplify Git builds, use npm run build and set the output directory to dist. Three.js license accompanies the source. Run python test.py with Playwright and Chromium at /usr/bin/chromium.
 
 ## Amplify
 The project includes install.txt from installing aws-amplify for Codex via npx skills add from the official aws/agent-toolkit-for-aws archive. Following its plain HTML guidance, publish only the prebuilt public directory. For plain HTML detection, stage public alone inside a clean parent directory with no package.json. From that parent, use an authenticated current AWS CLI, verify the account and free plan, and select an unused app name before creating a preview.
@@ -24,7 +24,7 @@ The project includes install.txt from installing aws-amplify for Codex via npx s
     aws amplifygen3 app list
     aws amplifygen3 app get --app echoearth-himalaya
     aws amplifygen3 create --name echoearth-himalaya
-    aws amplifygen3 deploy --prebuilt public
+    aws amplifygen3 deploy --prebuilt dist
 
 No AWS deployment or billing measurements yet. Verify signed-out access and competition rules before submitting.
 
